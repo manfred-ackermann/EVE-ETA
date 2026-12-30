@@ -1,0 +1,61 @@
+# EVE ETA
+
+Native macOS (SwiftUI) travel-time calculator for EVE Online.
+
+Pick an origin and destination system. The app fetches the autopilot route and every
+stargate position from EVE's public ESI API. It then works out an ETA from your ship's
+warp speed, align time and your average time per gate.
+
+## Build & run
+
+```sh
+./build-app.sh          # → build/EVE ETA.app
+open "build/EVE ETA.app"
+swift test              # unit tests (if it reports a missing TestingMacros plugin, just re-run)
+EVEETA_LIVE=1 swift test   # also hits the real ESI API (Jita → Amarr)
+./Scripts/make-icon.sh  # regenerate Assets/AppIcon.icns from Scripts/make-icon.swift
+```
+
+Requires macOS 14+. Builds with just the Xcode Command Line Tools.
+
+## Logging in with EVE Online (optional)
+
+Logging in lets the app read your current system, where you're docked, and your ship:
+
+* **Origin:** set to your current system automatically.
+* **First warp:** measured from your station or structure when docked. After a jump, it's
+  measured from the gate you arrived on. Otherwise it falls back to the star.
+* **Ship stats:** when you switch ships, the hull's base warp speed, align time and max
+  velocity fill in automatically. Adjust them to match your fitting window.
+* **Set Destination in EVE:** sends the app's destination to your in-game autopilot
+  (replacing existing waypoints).
+* **Follow my location:** re-checks every 15 s, so the ETA updates as you travel.
+
+Click **Log in with EVE Online** and authorize in your browser. The app logs in through
+its own registered EVE application with PKCE (the Client ID is in `Sources/ETACore/EVESSO.swift`),
+so no client secret is involved. During login, a temporary server on
+`http://localhost:51735/callback` receives EVE's redirect. It accepts local connections only
+and shuts down right after. The callback URL registered for the application must match it.
+
+The refresh token is stored in your macOS Keychain. After rebuilding the app, macOS may
+ask once whether EVE ETA may read it, because the ad-hoc signature changes.
+
+## How the ETA is calculated
+
+For each system on the route:
+
+| System      | Counted                                                        |
+|-------------|----------------------------------------------------------------|
+| Origin      | align + warp star → departure gate (optional), then gate time  |
+| Transit     | align + warp arrival gate → departure gate, then gate time     |
+| Destination | optionally align + warp arrival gate → star                    |
+
+Warp time uses the game's three-phase model (`Sources/ETACore/WarpMath.swift`):
+* exponential acceleration at *k* = warp speed (AU/s)
+* cruise at *k* AU/s
+* exponential deceleration at *j* = min(k/3, 2) down to the drop-out speed
+
+Hops under 150 km aren't warpable, so they count as zero warp.
+
+Universe data is cached in `~/Library/Application Support/EVE-ETA`. Clear it via
+File → Clear Universe Cache.
