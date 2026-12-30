@@ -6,6 +6,23 @@ Pick an origin and destination system. The app fetches the autopilot route and e
 stargate position from EVE's public ESI API. It then works out an ETA from your ship's
 warp speed, align time and your average time per gate.
 
+## Install
+
+1. Download the latest **EVE-ETA-x.y.z.dmg** from
+   [Releases](https://github.com/manfred-ackermann/EVE-ETA/releases). It's a universal app for
+   Apple Silicon and Intel and needs macOS 14 or later.
+2. Open the DMG and drag **EVE ETA** into **Applications**.
+3. **First launch:** EVE ETA isn't notarized by Apple yet, so macOS blocks it the first time:
+   1. Open EVE ETA once. macOS will say it can't be opened.
+   2. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+   3. Confirm with **Open**. After that it opens normally.
+
+   Or remove the quarantine flag in Terminal:
+   `xattr -dr com.apple.quarantine "/Applications/EVE ETA.app"`
+
+To log in with your EVE character, click **Log in with EVE Online** in the sidebar
+(see [Logging in](#logging-in-with-eve-online-optional) below).
+
 ## Build & run
 
 ```sh
@@ -27,10 +44,8 @@ Requires macOS 14+. Builds with just the Xcode Command Line Tools.
 The DMG contains the app and an Applications shortcut; upload it to a GitHub release.
 Without arguments the version comes from the latest git tag (`v1.2.0` → `1.2.0`).
 
-The app is only signed locally (ad-hoc), so macOS will block it the first time someone opens
-a downloaded copy. To open it anyway: try to open it once, then go to **System Settings →
-Privacy & Security** and click **Open Anyway**. Alternatively, run
-`xattr -dr com.apple.quarantine "/Applications/EVE ETA.app"`. With an Apple Developer account,
+The app is only signed locally (ad-hoc), so downloaded copies need the first-launch steps
+from [Install](#install). With an Apple Developer account,
 set `SIGN_IDENTITY` and `NOTARY_PROFILE` (see `release.sh`) for a signed, notarized build that
 opens without warnings.
 
