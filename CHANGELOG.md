@@ -4,7 +4,7 @@ All notable changes to EVE ETA are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-30
 
 ### Added
 - In-game overlay: a thin, see-through ETA strip that floats on top of the game, including
@@ -81,5 +81,5 @@ First release: a native macOS app that estimates how long a trip through New Ede
 - `release.sh` packages the app as a drag-to-install DMG, with optional Developer ID signing
   and notarization.
 
-[Unreleased]: https://github.com/manfred-ackermann/EVE-ETA/compare/v1.0.0...HEAD
+[1.0.1]: https://github.com/manfred-ackermann/EVE-ETA/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/manfred-ackermann/EVE-ETA/releases/tag/v1.0.0
