@@ -3,6 +3,7 @@ import ETACore
 
 struct ContentView: View {
     @Environment(RouteViewModel.self) private var model
+    @Environment(OverlayController.self) private var overlay
 
     @AppStorage("warpSpeed") private var warpSpeed = 3.0
     @AppStorage("alignTime") private var alignTime = 6.0
@@ -43,6 +44,12 @@ struct ContentView: View {
                 }
                 .frame(minWidth: 1060, minHeight: 600)
                 .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        Toggle(isOn: Binding(get: { overlay.isVisible }, set: { overlay.isVisible = $0 })) {
+                            Label("Overlay", systemImage: "rectangle.on.rectangle")
+                        }
+                        .help("Show a floating ETA strip over the game (\(OverlayController.toggleShortcut) works in game)")
+                    }
                     ToolbarItem(placement: .primaryAction) {
                         Button {
                             compact = true

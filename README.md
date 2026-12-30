@@ -23,6 +23,20 @@ warp speed, align time and your average time per gate.
 To log in with your EVE character, click **Log in with EVE Online** in the sidebar
 (see [Logging in](#logging-in-with-eve-online-optional) below).
 
+## In-game overlay
+
+Toggle **View → Overlay**, click the toolbar's overlay button, or press **⌃⌥E**, even while
+EVE has focus. A thin ETA strip floats on top of the game, including full-screen EVE. It's
+styled to sit right under the game's own Route panel, adding what that panel lacks: the ETA,
+the arrival time (local and EVE) and the align/warp/gate split.
+
+* **Unlocked:** drag it into place, and set its width (to match your Route panel) and
+  background opacity.
+* **Locked (⌃⌥L):** it turns click-through, so mouse clicks go straight to the game.
+
+The overlay is a separate window on top of the game. It never reads, injects into or modifies
+the EVE client.
+
 ## Build & run
 
 ```sh

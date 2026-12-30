@@ -4,6 +4,22 @@ All notable changes to EVE ETA are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- In-game overlay: a thin, see-through ETA strip that floats on top of the game, including
+  full-screen EVE.
+  - Styled to sit under the game's Route panel, showing the ETA, arrival time (local and EVE)
+    and the align/warp/gate split.
+  - Drag it into place, and pick its width and background opacity. It remembers where you
+    put it.
+  - Lock it to make it click-through.
+  - Global hotkeys that work while the game has focus: **⌃⌥E** shows or hides the overlay,
+    **⌃⌥L** locks or unlocks it.
+  - Also available from the View menu (⌥⌘O) and the toolbar.
+  - It's a separate window and never touches the game client.
+  - Thanks to Vitaly [SLX] for the idea of placing it under the in-game Route panel.
+
 ## [1.0.0] - 2026-12-30
 
 First release: a native macOS app that estimates how long a trip through New Eden will take.
@@ -65,4 +81,5 @@ First release: a native macOS app that estimates how long a trip through New Ede
 - `release.sh` packages the app as a drag-to-install DMG, with optional Developer ID signing
   and notarization.
 
+[Unreleased]: https://github.com/manfred-ackermann/EVE-ETA/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/manfred-ackermann/EVE-ETA/releases/tag/v1.0.0
