@@ -18,6 +18,22 @@ EVEETA_LIVE=1 swift test   # also hits the real ESI API (Jita → Amarr)
 
 Requires macOS 14+. Builds with just the Xcode Command Line Tools.
 
+## Releasing
+
+```sh
+./release.sh 1.0.0      # → dist/EVE-ETA-1.0.0.dmg (universal: Apple Silicon + Intel)
+```
+
+The DMG contains the app and an Applications shortcut; upload it to a GitHub release.
+Without arguments the version comes from the latest git tag (`v1.2.0` → `1.2.0`).
+
+The app is only signed locally (ad-hoc), so macOS will block it the first time someone opens
+a downloaded copy. To open it anyway: try to open it once, then go to **System Settings →
+Privacy & Security** and click **Open Anyway**. Alternatively, run
+`xattr -dr com.apple.quarantine "/Applications/EVE ETA.app"`. With an Apple Developer account,
+set `SIGN_IDENTITY` and `NOTARY_PROFILE` (see `release.sh`) for a signed, notarized build that
+opens without warnings.
+
 ## Logging in with EVE Online (optional)
 
 Logging in lets the app read your current system, where you're docked, and your ship:
